@@ -448,6 +448,16 @@ a {
     color: var(--blue);
 }
 
+.contact-card .phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-card .phone-link img {
+    flex: 0 0 20px;
+}
+
 .contact-card address,
 .contact-card > p {
     margin: 0;

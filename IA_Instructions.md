@@ -14,7 +14,7 @@ Site institucional estático para a Pablotec Soluções em Informática, feito c
 
 ## Conteúdo da página
 - Hero com banner responsivo, logo central, chamada principal e botão para os serviços. Em telas desktop, a altura se adapta à área visível do navegador, descontando o cabeçalho; em telas baixas, o espaçamento e a logo do hero diminuem.
-- Sete categorias de serviço: sistemas e servidores; sistemas operacionais e softwares; manutenção de equipamentos; redes e infraestrutura; consultoria em TI; suporte técnico empresarial; segurança e proteção de dados.
+- Oito categorias de serviço: sistemas e servidores; sistemas operacionais e softwares; manutenção em impressoras; manutenção de equipamentos; redes e infraestrutura; consultoria em TI; suporte técnico empresarial; segurança e proteção de dados.
 - Endereço: Rua Raimundo Catanhede, 1670 – Setor 1, Jaru – RO, CEP 76890-000.
 - Telefones: (69) 99209-7549 e (69) 3521-2299.
 - Instagram: https://www.instagram.com/pablotec_informatica/
