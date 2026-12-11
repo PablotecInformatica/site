@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152d">
+    <meta name="description" content="Acesso à área de ferramentas para técnicos da Pablotec.">
+    <title>Área do Técnico | Pablotec</title>
+    <link rel="icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/tecnico.css">
+</head>
+<body class="technician-page">
+    <header class="technician-header">
+        <div class="container technician-header-inner">
+            <a class="brand" href="index.html" aria-label="Pablotec - página inicial">
+                <img src="assets/img/logo.png" alt="" width="68" height="68">
+                <span>PABLOTEC</span>
+            </a>
+            <a class="technician-back" href="index.html">Voltar ao site</a>
+        </div>
+    </header>
+
+    <main class="technician-main">
+        <section class="technician-card" id="technician-login" aria-labelledby="login-title" hidden>
+            <p class="eyebrow">Acesso restrito</p>
+            <h1 id="login-title">Área do Técnico</h1>
+            <p>Digite a senha para acessar as ferramentas de suporte.</p>
+            <form class="technician-form" id="technician-login-form">
+                <label for="technician-password">Senha</label>
+                <div class="password-field">
+                    <input id="technician-password" name="password" type="password" autocomplete="current-password" required>
+                    <button class="password-visibility" id="password-visibility" type="button" aria-label="Mostrar senha">Mostrar</button>
+                </div>
+                <p class="technician-error" id="technician-login-error" role="alert" aria-live="polite"></p>
+                <button class="technician-submit" type="submit">Entrar</button>
+            </form>
+        </section>
+
+        <section class="technician-card" id="technician-panel" aria-labelledby="panel-title" hidden>
+            <div class="technician-panel-heading">
+                <div>
+                    <p class="eyebrow">Ferramentas de suporte</p>
+                    <h1 id="panel-title">Acessos rápidos</h1>
+                </div>
+                <button class="technician-logout" id="technician-logout" type="button">Sair</button>
+            </div>
+            <p>Selecione uma ferramenta para abrir em outra aba.</p>
+            <div class="technician-links" id="technician-links"></div>
+            <p class="technician-error technician-links-error" id="technician-links-error" role="alert" hidden></p>
+            <p class="technician-notice">Acesso básico, sem proteção contra inspeção ou contorno por usuários técnicos.</p>
+        </section>
+    </main>
+
+    <footer class="technician-footer">
+        <div class="container">
+            <p>© <span id="current-year"></span> Pablotec. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/tecnico.js"></script>
+</body>
+</html>

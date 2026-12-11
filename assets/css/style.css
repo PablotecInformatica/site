@@ -527,6 +527,15 @@ a {
     font-size: 0.86rem;
 }
 
+.footer-area-link {
+    color: #9eb1ca;
+    text-decoration: none;
+}
+
+.footer-area-link:hover {
+    color: var(--white);
+}
+
 .copyright {
     color: #7488a3;
 }
