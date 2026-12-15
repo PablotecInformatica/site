@@ -121,3 +121,116 @@ const currentYear = document.querySelector("#current-year");
 if (currentYear) {
     currentYear.textContent = String(new Date().getFullYear());
 }
+
+const erpLightbox = document.querySelector(".erp-lightbox");
+const erpLightboxImage = erpLightbox ? erpLightbox.querySelector("img") : null;
+const erpLightboxCaption = erpLightbox ? erpLightbox.querySelector("p") : null;
+const erpGalleryItems = [...document.querySelectorAll("[data-gallery-index]")];
+const erpGallery = document.querySelector(".erp-gallery");
+const erpCarouselItems = erpGallery ? [...erpGallery.querySelectorAll(".erp-gallery-item")] : [];
+
+if (erpGallery && erpCarouselItems.length > 0) {
+    let carouselFrame = null;
+
+    const setActiveCarouselItem = (activeItem) => {
+        erpCarouselItems.forEach((item) => {
+            const isActive = item === activeItem;
+            item.classList.toggle("is-active", isActive);
+            item.toggleAttribute("aria-current", isActive);
+        });
+    };
+
+    const getCenteredCarouselItem = () => {
+        const galleryCenter = erpGallery.getBoundingClientRect().left + erpGallery.clientWidth / 2;
+        return erpCarouselItems.reduce((closest, item) => {
+            const itemRect = item.getBoundingClientRect();
+            const itemCenter = itemRect.left + itemRect.width / 2;
+            const closestRect = closest.getBoundingClientRect();
+            const closestCenter = closestRect.left + closestRect.width / 2;
+            return Math.abs(itemCenter - galleryCenter) < Math.abs(closestCenter - galleryCenter)
+                ? item
+                : closest;
+        });
+    };
+
+    const updateCenteredCarouselItem = () => {
+        setActiveCarouselItem(getCenteredCarouselItem());
+    };
+
+    const centerCarouselItem = (item) => {
+        erpGallery.scrollTo({
+            left: item.offsetLeft - (erpGallery.clientWidth - item.offsetWidth) / 2,
+            behavior: "smooth"
+        });
+    };
+
+    const moveCarousel = (direction) => {
+        const activeIndex = erpCarouselItems.indexOf(getCenteredCarouselItem());
+        const nextIndex = Math.min(
+            erpCarouselItems.length - 1,
+            Math.max(0, activeIndex + direction)
+        );
+        centerCarouselItem(erpCarouselItems[nextIndex]);
+    };
+
+    erpGallery.addEventListener("scroll", () => {
+        if (carouselFrame !== null) {
+            window.cancelAnimationFrame(carouselFrame);
+        }
+        carouselFrame = window.requestAnimationFrame(() => {
+            updateCenteredCarouselItem();
+            carouselFrame = null;
+        });
+    });
+
+    erpCarouselItems.forEach((item) => {
+        item.addEventListener("click", () => {
+            centerCarouselItem(item);
+        });
+    });
+
+    document.querySelector(".erp-carousel-prev").addEventListener("click", () => moveCarousel(-1));
+    document.querySelector(".erp-carousel-next").addEventListener("click", () => moveCarousel(1));
+
+    erpGallery.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveCarousel(-1);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            moveCarousel(1);
+        }
+    });
+
+    window.addEventListener("resize", updateCenteredCarouselItem);
+    updateCenteredCarouselItem();
+    window.requestAnimationFrame(() => centerCarouselItem(erpCarouselItems[2]));
+}
+
+if (erpLightbox && erpLightboxImage && erpLightboxCaption && erpGalleryItems.length > 0) {
+    const openErpLightbox = (trigger) => {
+        const image = trigger.querySelector("img");
+        if (!image) {
+            return;
+        }
+
+        erpLightboxImage.src = image.currentSrc || image.src;
+        erpLightboxImage.alt = image.alt;
+        erpLightboxCaption.textContent = image.alt;
+        erpLightbox.showModal();
+    };
+
+    erpGalleryItems.forEach((item) => {
+        item.addEventListener("click", () => openErpLightbox(item));
+    });
+
+    erpLightbox.querySelector(".erp-lightbox-close").addEventListener("click", () => {
+        erpLightbox.close();
+    });
+
+    erpLightbox.addEventListener("click", (event) => {
+        if (event.target === erpLightbox) {
+            erpLightbox.close();
+        }
+    });
+}
